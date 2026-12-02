@@ -132,6 +132,10 @@
   <ItemGroup>
     <ClCompile Include="HomeOwner.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="SmartDevice.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="extra.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

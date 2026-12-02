@@ -1,8 +1,30 @@
 #include "HomeGuard.h"
 
 int main() {
-	HomeOwner owner;
+	//HomeOwner owner;
+
+	string userInputStr;
+
+	SmartDevice Device1;
+
+	cout << "Enter the name for your device (maximum " << SmartDevice::STRINGMAX << " characters)." << endl;
+	cout << "Device name: ";
+	getline(cin, userInputStr);
+	
+	while (userInputStr.length() > SmartDevice::STRINGMAX) {
+		cout << "\nError! The inputted name for your device exceeds the maximum charaters (" << SmartDevice::STRINGMAX << ") by " << userInputStr.length() - SmartDevice::STRINGMAX << " character(s)." << endl;
+		cout << "Please try again (maximum " << SmartDevice::STRINGMAX << " characters)." << endl;
+		cout << "Device name: ";
+		getline(cin, userInputStr);
+	}
+
+	
+
+	Device1.setDeviceName(userInputStr); // setgs the devices name and checks length again
+
+	cout << "\nCongrats, you have named your device!" << endl;
+	cout << "Device Name: " << Device1.getDeviceName() << endl;
+
+
 	return 1;
 }
-
-// Added the Home Onwer class with very simple implentation and name setting function as the ground works for this project.
