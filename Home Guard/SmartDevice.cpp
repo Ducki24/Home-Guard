@@ -1,10 +1,16 @@
 #pragma once
 #include "HomeGuard.h"
 
+int SmartDevice::count = 0;
+
 // Constructor
 SmartDevice::SmartDevice(string initialName) {
+	// Add 1 to count of objects of SmartDevice
+	count++; 
+	
 	// Allocted dynamic memory for deviceName (the deviceName in the private is a pointer pointing to a space in memory). Deleting it will free the space in memory
 	deviceName = new string(initialName);
+	deviceID = new int(0);
 }
 
 // Const = ensure 'input' is not changed within function 
@@ -22,11 +28,29 @@ SmartDevice& SmartDevice::setDeviceName(const string& input) {
 	return*this; // enables cascading
 }
 
+SmartDevice& SmartDevice::setDeviceID() {
+
+	if (count > DEVICEMAX) {
+		cout << "\nCritical Error! ID = ER0002" << endl;
+	}
+
+	else {
+		*deviceID = count;
+	}
+
+	return*this;
+}
+
 string SmartDevice::getDeviceName() const {
 	//Need the *. The * follows the pointer within the space of memory deviceName is in, returning the actual value.
 	return *deviceName;
 }
 
+int SmartDevice::getDeviceID() const {
+	return *deviceID;
+}
+
 SmartDevice::~SmartDevice() {
 	delete deviceName;
+	delete deviceID;
 }

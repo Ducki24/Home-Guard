@@ -20,10 +20,11 @@ int main() {
 
 	
 
-	Device1.setDeviceName(userInputStr); // setgs the devices name and checks length again
+	Device1.setDeviceName(userInputStr).setDeviceID(); // setgs the devices name and checks length again
 
 	cout << "\nCongrats, you have named your device!" << endl;
 	cout << "Device Name: " << Device1.getDeviceName() << endl;
+	cout << "Device ID:   " << setw(3) << setfill('0') << Device1.getDeviceID() << endl;
 
 
 	return 1;

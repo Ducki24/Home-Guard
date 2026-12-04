@@ -1,17 +1,15 @@
-Version 0.0.1 		Added the Home Owner class with very simple implentation and name setting function as the ground works for this project.
+Version 0.0.1 	
 	+ Impletemented a basic 'HomeOwner' class'
 
-*Version 0.1.1 		
-	+ Began implentation of SmartDevice class
-	+ Implemented deviceName, along with get and set functions. Switching from string to char might be needed. 
+Version 0.1.1 		
+	+ Began implentation of SmartDevice class 
+	+ Added SmartDevice > deviceName
 
+*Version 0.1.2
+	+ Added SmartDevice > deviceID
 
-
-
-/*
-
+----------------------------------------------
 Notes from Class
-
 ----------------------------------------------
 
 HomeOwner
@@ -53,4 +51,4 @@ SmartDevice::SmartDevice(const SmartDeivce *const devices) {
  *Device = new
 }
 
-*/
+----------------------------------------------
