@@ -49,13 +49,24 @@ private:
 
 class HomeOwner {
 public:
-	HomeOwner();
-	void setName();
-	void initializeInfo(const string* Name, const string* Room);
-	void displayAllInfo();
+	const static int NAMEMAX = 50;
+
+	HomeOwner(string = "none");
+
+	// Set Functions
+	void setName(const string* Name);
+
+	// Get Functions
+	string getName() const;
+
+	// Destructors
+	~HomeOwner();
+
+	//void initializeInfo(const string* Name, const string* Room);
+	//void displayAllInfo();
 
 private:
-	string name;
-	SmartDevice device;
+	string *name;
+	
 };
 

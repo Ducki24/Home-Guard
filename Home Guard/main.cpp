@@ -1,6 +1,8 @@
 #include "HomeGuard.h"
 
 int main() {
+
+	/*
 	//HomeOwner owner;
 
 	srand(time(nullptr)); // setting a random number to the seed for the Power Usage
@@ -51,7 +53,7 @@ int main() {
 	owner.initializeInfo(&name, &room);
 	owner.displayAllInfo();
 
-
+	*/
 
 
 

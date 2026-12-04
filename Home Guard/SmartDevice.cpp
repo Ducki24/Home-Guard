@@ -57,7 +57,7 @@ SmartDevice& SmartDevice::setRoom(const string *Input) {
 
 	//input validation
 	if (Input->length() > STRINGMAX) {
-		cout << "\nCritical Error! ID = ER0001" << endl;
+		cout << "\nCritical Error! ID = ER0003" << endl;
 	}
 
 	else {
