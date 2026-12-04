@@ -11,7 +11,7 @@ using namespace std;
 class SmartDevice {
 public:
 	const static int STRINGMAX = 35;
-	const static int DEVICEMAX = 256;
+	const static int DEVICEMAX = 8; //  required array within the lab said "SmartDevice device[8]" within SmartHome's private so I will set this max to 8
 
 	SmartDevice(string = "n/a", string = "n/a", double = 0.0, bool = false);
 
@@ -28,8 +28,9 @@ public:
 	string getRoom() const;
 	double getPowerUsage() const;
 	bool getActive() const;
+	double getPowerUsageRegardless() const;
 
-	// Destructos
+	// Destructors
 	~SmartDevice();
 
 	// Miscellaneous 
@@ -54,7 +55,7 @@ public:
 	HomeOwner(string = "none");
 
 	// Set Functions
-	void setName(const string* Name);
+	HomeOwner& setName(const string* Name);
 
 	// Get Functions
 	string getName() const;
@@ -70,3 +71,27 @@ private:
 	
 };
 
+class SmartHome {
+public:
+	const static int ADDRESSMAX = 50;
+
+	SmartHome(string = "xxxx _ _");
+
+	// Set Functions
+	SmartHome& setAddress(const string*);
+
+	// Get Functions
+	string getAddress() const;
+
+	// Destructors
+	~SmartHome();
+
+	// Miscellanous
+
+	void displayAllInfo() const;
+
+private:
+	string *address;
+	SmartDevice devices[SmartDevice::DEVICEMAX];
+	HomeOwner owner;
+};

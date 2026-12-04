@@ -2,7 +2,7 @@
 #include "HomeGuard.h"
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
-// Static data members & rng
+// Static data members
 
 int SmartDevice::count = 0;
 
@@ -16,8 +16,10 @@ SmartDevice::SmartDevice(string initialName, string initialRoom, double initialP
 	// Allocted dynamic memory for deviceName (the deviceName in the private is a pointer pointing to a space in memory). Deleting it will free the space in memory
 	deviceName = new string(initialName);
 	deviceID = new int(0);
+	setDeviceID();
 	room = new string(initialRoom);
 	powerUsage = new double(0.0);
+	setPowerUsage();
 	active = new bool(initialActive);
 }
 
@@ -107,6 +109,10 @@ double SmartDevice::getPowerUsage() const {
 	else {
 		return *powerUsage;
 	}
+}
+
+double SmartDevice::getPowerUsageRegardless() const {
+		return *powerUsage;
 }
 
 bool SmartDevice::getActive() const {

@@ -55,8 +55,9 @@ int main() {
 
 	*/
 
+	SmartHome home;
 
-
+	home.displayAllInfo();
 
 	return 1;
 }

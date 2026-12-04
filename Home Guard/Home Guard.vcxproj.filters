@@ -29,10 +29,13 @@
     <ClCompile Include="SmartDevice.cpp">
       <Filter>Resource Files</Filter>
     </ClCompile>
+    <ClCompile Include="SmartHome.cpp">
+      <Filter>Resource Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Text Include="extra.txt">
-      <Filter>Source Files</Filter>
+      <Filter>Header Files</Filter>
     </Text>
   </ItemGroup>
 </Project>

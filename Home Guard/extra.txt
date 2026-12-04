@@ -19,9 +19,13 @@ Version 0.2.0
 	+ Added HAS-A relationship between HomeOwner and SmartDevice
 	+ Takes user info and inserts into HomeOwner's device and displays it
 
-*Version 0.3.0
+Version 0.3.0
 	+ Commented main, starting to flesh out the program
 	+ Changes made to HomeOwner class
+
+*Version 0.4.0
+	+ Created SmartHome class
+	+ Most of the body composition is done, just need the menus and input validation
 
 ----------------------------------------------
 Notes from Class
