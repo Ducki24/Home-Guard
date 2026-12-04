@@ -9,11 +9,11 @@ Version 0.1.2
 	+ Added SmartDevice > deviceID
 
 Version 0.1.3
-	+ Added SmartRoom > room
+	+ Added SmartDevice > room
 
 *Version 0.1.4
-	+ Added SmartRoom > powerUsage, Active
-	+ changed (const type &) to (const type *), going from point by reference to pointers
+	+ Added SmartDevice > powerUsage, Active
+	+ changed (const type &) to (const type *), going from point-by-reference to pointers
 
 ----------------------------------------------
 Notes from Class
