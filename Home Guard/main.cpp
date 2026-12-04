@@ -55,7 +55,8 @@ int main() {
 
 	*/
 
-	// very minimal IO, just testing to see if what I have implemented works
+
+	// very wired and scractchy IO, just testing to see if what I have implemented works
 	SmartHome home;
 
 	string userStr1 = "", userStr2 = "";
@@ -76,23 +77,56 @@ int main() {
 	getline(cin, userStr2);
 	cout << "Would you like to make the device active now? y/n: ";
 	cin >> userChar;
+	cin.ignore();
 	if (userChar == 'y') {
 		userBool = true;
 	}
 
-	cout << userChar << endl;
-
 	home.addSmartDevice(&userStr1, &userStr2, &userBool);
 	userBool = false; // reset the switch for the future
 
+	cout << "\nEnter your device name: ";
+	getline(cin, userStr1);
+	cout << "Enter the room for the device: ";
+	getline(cin, userStr2);
+	cout << "Would you like to make the device active now? y/n: ";
+	cin >> userChar;
+	cin.ignore();
+	if (userChar == 'y') {
+		userBool = true;
+	}
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+
+	//3
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+	//4
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+	//5
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+	//6
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+	//7
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+	//8
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+	//9!!!
+	userStr1 = "no good";
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+
 	home.displayDevices();
 
-	cout << "\nSearch by room (1) / device name: ";
+	/*
+	cout << "\nSearch by room (1) / device name (2): ";
 	cin >> userInt;
-	cin.ignore();
+	cin.ignore(); // need cin.ignore() to remove the enter so it does not carry over when using getline
 	cout << "Room/Device Name: ";
 	getline(cin, userStr1);
 	home.searchDevices(&userInt, &userStr1);
+	*/
+
+	home.displayHighPower();
+	home.displayLowPower();
+	home.displayAvgPower();
 
 	//cout << "\n\n" << endl;
 	//home.displayAllInfo();

@@ -93,7 +93,11 @@ public:
 	SmartHome& setOwnerInfo(const string*Name, const string*Address);						// 1. Enter Home Owner Information
 	SmartHome& addSmartDevice(const string*Name, const string*Room, const bool*Active);		// 2. Add Smart Device
 	void displayDevices() const;															// 3. Display All Devices
-	SmartHome& searchDevices(const int*Choice, const string*Input);									// 4. Search for a Device
+	SmartHome& searchDevices(const int*Choice, const string*Input);							// 4. Search for a Device
+	void displayHighPower() const;															// 5. Display Highest Power Usage
+	void displayLowPower() const;															// 6. Display Lowest Power Usage
+	void displayAvgPower() const;															// 7. Diplay Average Power Usage
+	
 
 	// Miscellaneous
 	void displaySingularDevice(int index) const;

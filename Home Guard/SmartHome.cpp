@@ -56,11 +56,9 @@ SmartHome &SmartHome::setOwnerInfo(const string* Name, const string*Address) {
 
 // 2. Add Smart Device
 SmartHome& SmartHome::addSmartDevice(const string* Name, const string* Room, const bool* Active) {
-	if (SmartDevice::CREATED > SmartDevice::DEVICEMAX) {
-		cout << "\n\033[91mCritical Error! ID = ER0008\033[m" << endl;
-	}
-	else {
-		devices[0].createDevice();
+	if (SmartDevice::CREATED < SmartDevice::DEVICEMAX) {
+		devices[0].createDevice(); // all this is going is adding one to CREATED
+		cout << "CREATED: " << SmartDevice::CREATED << endl;
 
 		int index = SmartDevice::CREATED - 1; //  SmartDevice::CREATED is at 1 but the first index is at 0, so we -1 to get to 0
 
@@ -70,18 +68,22 @@ SmartHome& SmartHome::addSmartDevice(const string* Name, const string* Room, con
 			devices[index].flipActive();
 		}
 	}
+	else {
+		cout << "\n\033[91mCritical Error! ID = ER0008\033[m" << endl;
+	}
 	return*this;
 }
 
 // 3. Display All Devices
 void SmartHome::displayDevices() const{
+	cout << "---------------------------------------" << endl;
 	for (int i = 0; i < SmartDevice::CREATED; i++) {
-		cout << "---------------------------------------" << endl;
 		cout << "Device ID:   \033[94m" << right << setw(3) << setfill('0') << devices[i].getDeviceID() << "\033[m" << endl;
 		cout << "Device Name: " << devices[i].getDeviceName() << endl;
 		cout << "Room Name:   " << devices[i].getRoom() << endl;
 		cout << "Status:      " << devices[i].displayActive() << endl;
 		cout << "Power Usage: " << setfill(' ') << fixed << setprecision(1) << left << setw(5) << devices[i].getPowerUsage() << " Watts" << endl;
+		cout << "---------------------------------------" << endl;
 	}
 }
 
@@ -133,6 +135,108 @@ SmartHome& SmartHome::searchDevices(const int *Choice, const string *Input) {
 	return*this;
 }
 
+// 5. Display Highest Power Usage
+
+void SmartHome::displayHighPower() const {
+
+	if (SmartDevice::CREATED == 0) {
+		cout << "\n\033[91mCritical Error! ID = ER0010\033[m" << endl; // if CREATED is 0, 1. there is no devices and 2. it forces a divide by 0
+	}
+	else {
+		double MAX = INT_MIN; // while this is not the lowest posible double, if the power usage was somehow set under -2 billion then theres other problems to discuss
+		int index = -1;
+		bool active = false;
+
+		for (int i = 0; i < SmartDevice::CREATED; i++) {
+			if ((devices[i].getPowerUsage() > MAX) && (devices[i].getActive() == true)) { // greater than max, must also make sure the device is active
+				MAX = devices[i].getPowerUsage();
+				index = i;
+				active = true;
+			}
+		}
+
+		if (active == true) {
+			displaySingularDevice(index);
+		}
+		else {
+			cout << "-----------------------------------------" << endl;
+			cout << "There are no devices currently active." << endl;
+			cout << "-----------------------------------------" << endl;
+		}
+
+	} // else
+	
+}
+
+// 6. Display Lowest Power Usage
+
+void SmartHome::displayLowPower() const {
+
+	if (SmartDevice::CREATED == 0) {
+		cout << "\n\033[91mCritical Error! ID = ER0011\033[m" << endl; // if CREATED is 0, 1. there is no devices and 2. it forces a divide by 0
+	}
+	else {
+		double MIN = INT_MAX;
+		int index = -1;
+		bool active = false;
+
+		for (int i = 0; i < SmartDevice::CREATED; i++) {
+			if ((devices[i].getPowerUsage() < MIN) && (devices[i].getActive() == true)) { // less than min,  must also make sure the device is active
+				MIN = devices[i].getPowerUsage();
+				index = i;
+				active = true;
+			}
+		}
+
+		if (active == true) {
+			displaySingularDevice(index);
+		}
+		else {
+			cout << "-----------------------------------------" << endl;
+			cout << "There are no devices currently active." << endl;
+			cout << "-----------------------------------------" << endl;
+		}
+	} // else
+
+}
+
+// 7. Display Average Power
+
+void SmartHome::displayAvgPower() const {
+
+	if (SmartDevice::CREATED == 0) {
+		cout << "\n\033[91mCritical Error! ID = ER0012\033[m" << endl; // if CREATED is 0, 1. there is no devices and 2. it forces a divide by 0
+	}
+	else {
+		double MIN = INT_MAX;
+		double total = 0.0;
+		double AVG = 0.0;
+		int active = 0;
+
+		for (int i = 0; i < SmartDevice::CREATED; i++) {
+			if (devices[i].getActive() == true) {
+				total = total + devices[i].getPowerUsage();
+				active++;
+			}
+		}
+
+		if (active == 0) { // if active is 0 (aka 0 devices active), then there would be a divide by 0. We just output 0.0 instead of doing the divsion. 
+			cout << "-----------------------------------------" << endl;
+			cout << "There are no devices currently active." << endl;
+			cout << "-----------------------------------------" << endl;
+		}
+
+		else {
+			AVG = total / active;
+			cout << "-----------------------------------------" << endl;
+			cout << "Average Power Consumption = " << setfill(' ') << fixed << setprecision(1) << left << setw(5)
+				<< AVG << " Watts" << endl;
+			cout << "-----------------------------------------" << endl;
+		}
+	} // else
+}
+
+
 ///////////////////////////////////////////////////////////////////////////////////////////////
 // Miscellaneous
 
@@ -143,6 +247,7 @@ void SmartHome::displaySingularDevice(int index) const {
 	cout << "Room Name:   " << devices[index].getRoom() << endl;
 	cout << "Status:      " << devices[index].displayActive() << endl;
 	cout << "Power Usage: " << setfill(' ') << fixed << setprecision(1) << left << setw(5) << devices[index].getPowerUsageRegardless() << " Watts" << endl;
+	cout << "---------------------------------------" << endl;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -152,12 +257,13 @@ void SmartHome::displayAllInfo() const {
 	cout << "---------------------------------------" << endl;
 	cout << "Owner Name:  " << owner.getName() << endl;
 	cout << "Address:     " << getAddress() << endl << endl;
+	cout << "---------------------------------------" << endl;
 	for (int i = 0; i < SmartDevice::DEVICEMAX; i++) {
-		cout << "---------------------------------------" << endl;
 		cout << "Device ID:   \033[94m" << right << setw(3) << setfill('0') << devices[i].getDeviceID() << "\033[m" << endl;
 		cout << "Device Name: " << devices[i].getDeviceName() << endl;
 		cout << "Room Name:   " << devices[i].getRoom() << endl;
 		cout << "Status:      " << devices[i].displayActive() << endl;
 		cout << "Power Usage: " << setfill(' ') << fixed << setprecision(1) << left << setw(5) << devices[i].getPowerUsageRegardless() << " Watts" << endl;
+		cout << "---------------------------------------" << endl;
 	}
 }

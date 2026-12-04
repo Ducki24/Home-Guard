@@ -30,8 +30,12 @@ Version 0.4.0
 Version 0.5.0
     + Created the first 3 menu functions
 
-*Version 0.5.1
+Version 0.5.1
     + search for a device implemented
+
+*Version 0.5.2
+	+ implemented high, low, average power
+	+ sorted out some bugs and faults
 
 ----------------------------------------------
 Notes from Class
