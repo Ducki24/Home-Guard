@@ -5,11 +5,15 @@ Version 0.1.1
 	+ Began implentation of SmartDevice class 
 	+ Added SmartDevice > deviceName
 
-*Version 0.1.2
+Version 0.1.2
 	+ Added SmartDevice > deviceID
 
-*Version 0.1.3
+Version 0.1.3
 	+ Added SmartRoom > room
+
+*Version 0.1.4
+	+ Added SmartRoom > powerUsage, Active
+	+ changed (const type &) to (const type *), going from point by reference to pointers
 
 ----------------------------------------------
 Notes from Class

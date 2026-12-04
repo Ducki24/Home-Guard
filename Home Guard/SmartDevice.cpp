@@ -2,14 +2,14 @@
 #include "HomeGuard.h"
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
-// Static data members
+// Static data members & rng
 
 int SmartDevice::count = 0;
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 // Constructor
 
-SmartDevice::SmartDevice(string initialName, string initialRoom) {
+SmartDevice::SmartDevice(string initialName, string initialRoom, double initialPowerUsage, bool initialActive) {
 	// Add 1 to count of objects of SmartDevice
 	count++; 
 	
@@ -17,6 +17,8 @@ SmartDevice::SmartDevice(string initialName, string initialRoom) {
 	deviceName = new string(initialName);
 	deviceID = new int(0);
 	room = new string(initialRoom);
+	powerUsage = new double(0.0);
+	active = new bool(initialActive);
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -24,15 +26,15 @@ SmartDevice::SmartDevice(string initialName, string initialRoom) {
 
 // Const = ensure 'input' is not changed within function 
 // & Pass by reference. Does not create a copy, saving memory. 
-SmartDevice& SmartDevice::setDeviceName(const string& input) { 
+SmartDevice& SmartDevice::setDeviceName(const string *input) { 
 	
 	// input validation
-	if (input.length() > STRINGMAX) {
+	if (input->length() > STRINGMAX) { // input-> derefences the pointer BEFORE calling member function. *input.length() gives an error.
 		cout << "\nCritical Error! ID = ER0001" << endl;
 	}
 
 	else {
-		*deviceName = input;
+		*deviceName = *input; //*input derefences the pointer (we sent in a address, &name)
 	}
 	return*this; // enables cascading
 }
@@ -51,17 +53,34 @@ SmartDevice& SmartDevice::setDeviceID() {
 	return*this;
 }
 
-SmartDevice& SmartDevice::setRoom(const string& input) {
+SmartDevice& SmartDevice::setRoom(const string *input) {
 
 	//input validation
-	if (input.length() > STRINGMAX) {
+	if (input->length() > STRINGMAX) {
 		cout << "\nCritical Error! ID = ER0001" << endl;
 	}
 
 	else {
-		*room = input;
+		*room = *input;
 	}
 	return*this; 
+}
+
+SmartDevice& SmartDevice::setPowerUsage() {
+	/*
+	 So obviously there is no implentation of connecting to a device/outlet and track its power consumption
+	 In the meantime, I will use ctime and rand to assign the amount of power it uses, randomly
+	*/
+
+	*powerUsage = ((rand() % 1000) + 1) / 10.0;
+	return *this;
+}
+
+SmartDevice& SmartDevice::flipActive() {
+	// flipping active to either on or off. 
+	// () parenthesis are used around *active since we need to dereference it first like 
+	*active = !(*active); 
+	return *this;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -80,6 +99,20 @@ string SmartDevice::getRoom() const {
 	return *room;
 }
 
+double SmartDevice::getPowerUsage() const {
+
+	if (getActive() == false) { // if a device is not active, it is not pulling any power. In that case, we will return 0.0
+		return 0.0;
+	}
+	else {
+		return *powerUsage;
+	}
+}
+
+bool SmartDevice::getActive() const {
+	return *active;
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////
 // Destructor
 
@@ -87,7 +120,18 @@ SmartDevice::~SmartDevice() {
 	delete deviceName;
 	delete deviceID;
 	delete room;
+	delete powerUsage;
+	delete active;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 // Miscellaneous 
+
+string SmartDevice::displayActive() const {
+	if (getActive() == false) {
+		return "OFF";
+	}
+	else {
+		return "ON";
+	}
+}

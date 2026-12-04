@@ -3,6 +3,7 @@
 int main() {
 	//HomeOwner owner;
 
+	srand(time(nullptr)); // setting a random number to the seed for the Power Usage
 	string name, room;
 
 	SmartDevice Device1;
@@ -29,12 +30,17 @@ int main() {
 		getline(cin, room);
 	}
 	
-	Device1.setDeviceName(name).setDeviceID().setRoom(room); // Showing the use of cascading. Makes code more readable. 
+	// Showing the use of cascading. Makes code more readable. 
+	// &value. & takes the address. We need it since we are sending in a pointer and dereferencing it in the function
+	Device1.setDeviceName(&name).setDeviceID().setRoom(&room).setPowerUsage(); 
 
 	cout << "\nCongrats, you have registered a device!" << endl;
+	cout << "---------------------------------------" << endl;
 	cout << "Device ID:   " << setw(3) << setfill('0') << Device1.getDeviceID() << endl;
 	cout << "Device Name: " << Device1.getDeviceName() << endl;
 	cout << "Room Name:   " << Device1.getRoom() << endl;
+	cout << "Status:      " << Device1.displayActive() << endl;
+	cout << "Power Usage: " << setfill(' ') << fixed << setprecision(1) << left << setw(5) << Device1.getPowerUsage() << " Watts" << endl;
 
 
 	return 1;
