@@ -91,11 +91,14 @@ public:
 
 	// Menu Functions
 	SmartHome& setOwnerInfo(const string*Name, const string*Address);						// 1. Enter Home Owner Information
-	SmartHome& addSmartDevice(const string*Name, const string*Room, const bool*Active);		 // 2. Add Smart Device
+	SmartHome& addSmartDevice(const string*Name, const string*Room, const bool*Active);		// 2. Add Smart Device
 	void displayDevices() const;															// 3. Display All Devices
+	SmartHome& searchDevices(const int*Choice, const string*Input);									// 4. Search for a Device
 
+	// Miscellaneous
+	void displaySingularDevice(int index) const;
 
-
+	// Debug
 	void displayAllInfo() const;
 
 private:

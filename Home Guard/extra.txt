@@ -27,8 +27,11 @@ Version 0.4.0
 	+ Created SmartHome class
 	+ Most of the body composition is done, just need the menus and input validation
 
-*Version 0.5.0
+Version 0.5.0
     + Created the first 3 menu functions
+
+*Version 0.5.1
+    + search for a device implemented
 
 ----------------------------------------------
 Notes from Class

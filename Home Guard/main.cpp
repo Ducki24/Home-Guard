@@ -61,6 +61,7 @@ int main() {
 	string userStr1 = "", userStr2 = "";
 	char userChar = ' ';
 	bool userBool = false;
+	int userInt = -1;
 
 	cout << "Enter your name: ";
 	getline(cin, userStr1);
@@ -86,8 +87,15 @@ int main() {
 
 	home.displayDevices();
 
-	cout << "\n\n" << endl;
-	home.displayAllInfo();
+	cout << "\nSearch by room (1) / device name: ";
+	cin >> userInt;
+	cin.ignore();
+	cout << "Room/Device Name: ";
+	getline(cin, userStr1);
+	home.searchDevices(&userInt, &userStr1);
+
+	//cout << "\n\n" << endl;
+	//home.displayAllInfo();
 
 	
 
