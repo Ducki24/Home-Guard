@@ -11,9 +11,13 @@ Version 0.1.2
 Version 0.1.3
 	+ Added SmartDevice > room
 
-*Version 0.1.4
+Version 0.1.4
 	+ Added SmartDevice > powerUsage, Active
 	+ changed (const type &) to (const type *), going from point-by-reference to pointers
+
+*Version 0.2.0
+	+ Added HAS-A relationship between HomeOwner and SmartDevice
+	+ Takes user info and inserts into HomeOwner's device and displays it
 
 ----------------------------------------------
 Notes from Class

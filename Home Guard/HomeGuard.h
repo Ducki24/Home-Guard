@@ -8,15 +8,6 @@
 #include<cstdlib>
 using namespace std;
 
-class HomeOwner {
-public:
-	HomeOwner();
-	void setName();
-
-private:
-	string name;
-};
-
 class SmartDevice {
 public:
 	const static int STRINGMAX = 35;
@@ -25,12 +16,12 @@ public:
 	SmartDevice(string = "n/a", string = "n/a", double = 0.0, bool = false);
 
 	// Set Functions (using cascading)
-	SmartDevice &setDeviceName(const string *input);
-	SmartDevice &setDeviceID(); 
-	SmartDevice &setRoom(const string *input);
-	SmartDevice &setPowerUsage();
-	SmartDevice &flipActive(); // named flipActive since its a bool, like flipping a switch
-	
+	SmartDevice& setDeviceName(const string* Input);
+	SmartDevice& setDeviceID();
+	SmartDevice& setRoom(const string* Input);
+	SmartDevice& setPowerUsage();
+	SmartDevice& flipActive(); // named flipActive since its a bool, like flipping a switch
+
 	// Get Functions (const at end, beyond paranthesis, makes it so the function cannot change anything)
 	string getDeviceName() const;
 	int getDeviceID() const;
@@ -49,9 +40,22 @@ private:
 	static int count;
 
 	int* deviceID;
-	string *deviceName;
-	string *room;
+	string* deviceName;
+	string* room;
 	double* powerUsage;
 	bool* active;
-	
+
 };
+
+class HomeOwner {
+public:
+	HomeOwner();
+	void setName();
+	void initializeInfo(const string* Name, const string* Room);
+	void displayAllInfo();
+
+private:
+	string name;
+	SmartDevice device;
+};
+

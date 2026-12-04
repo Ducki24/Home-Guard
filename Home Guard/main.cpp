@@ -36,11 +36,24 @@ int main() {
 
 	cout << "\nCongrats, you have registered a device!" << endl;
 	cout << "---------------------------------------" << endl;
-	cout << "Device ID:   " << setw(3) << setfill('0') << Device1.getDeviceID() << endl;
+	cout << "Device ID:   " << right << setw(3) << setfill('0') << Device1.getDeviceID() << endl;
 	cout << "Device Name: " << Device1.getDeviceName() << endl;
 	cout << "Room Name:   " << Device1.getRoom() << endl;
 	cout << "Status:      " << Device1.displayActive() << endl;
 	cout << "Power Usage: " << setfill(' ') << fixed << setprecision(1) << left << setw(5) << Device1.getPowerUsage() << " Watts" << endl;
+
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	cout << "\n\n -- Now attempting to use Has-A composition... -- " << endl;
+
+	HomeOwner owner;
+
+	owner.initializeInfo(&name, &room);
+	owner.displayAllInfo();
+
+
+
+
 
 
 	return 1;

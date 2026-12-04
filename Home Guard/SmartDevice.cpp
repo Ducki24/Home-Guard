@@ -26,15 +26,15 @@ SmartDevice::SmartDevice(string initialName, string initialRoom, double initialP
 
 // Const = ensure 'input' is not changed within function 
 // & Pass by reference. Does not create a copy, saving memory. 
-SmartDevice& SmartDevice::setDeviceName(const string *input) { 
+SmartDevice& SmartDevice::setDeviceName(const string *Input) { 
 	
 	// input validation
-	if (input->length() > STRINGMAX) { // input-> derefences the pointer BEFORE calling member function. *input.length() gives an error.
+	if (Input->length() > STRINGMAX) { // input-> derefences the pointer BEFORE calling member function. *input.length() gives an error.
 		cout << "\nCritical Error! ID = ER0001" << endl;
 	}
 
 	else {
-		*deviceName = *input; //*input derefences the pointer (we sent in a address, &name)
+		*deviceName = *Input; //*input derefences the pointer (we sent in a address, &name)
 	}
 	return*this; // enables cascading
 }
@@ -53,15 +53,15 @@ SmartDevice& SmartDevice::setDeviceID() {
 	return*this;
 }
 
-SmartDevice& SmartDevice::setRoom(const string *input) {
+SmartDevice& SmartDevice::setRoom(const string *Input) {
 
 	//input validation
-	if (input->length() > STRINGMAX) {
+	if (Input->length() > STRINGMAX) {
 		cout << "\nCritical Error! ID = ER0001" << endl;
 	}
 
 	else {
-		*room = *input;
+		*room = *Input;
 	}
 	return*this; 
 }
