@@ -23,9 +23,12 @@ Version 0.3.0
 	+ Commented main, starting to flesh out the program
 	+ Changes made to HomeOwner class
 
-*Version 0.4.0
+Version 0.4.0
 	+ Created SmartHome class
 	+ Most of the body composition is done, just need the menus and input validation
+
+*Version 0.5.0
+    + Created the first 3 menu functions
 
 ----------------------------------------------
 Notes from Class

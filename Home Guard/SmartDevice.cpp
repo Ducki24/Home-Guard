@@ -5,6 +5,7 @@
 // Static data members
 
 int SmartDevice::count = 0;
+int SmartDevice::CREATED = 0;
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 // Constructor
@@ -23,6 +24,16 @@ SmartDevice::SmartDevice(string initialName, string initialRoom, double initialP
 	active = new bool(initialActive);
 }
 
+SmartDevice& SmartDevice::createDevice() { // created is a number of how many devices the user has added/created. count is for the deviceID & construction
+	if (CREATED < DEVICEMAX) {
+		CREATED++;
+	}
+	else {
+		cout << "\n\033[91mCritical Error! ID = ER0007\033[m" << endl;
+	}
+	return*this;
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////
 // Set Functions
 
@@ -32,7 +43,7 @@ SmartDevice& SmartDevice::setDeviceName(const string *Input) {
 	
 	// input validation
 	if (Input->length() > STRINGMAX) { // input-> derefences the pointer BEFORE calling member function. *input.length() gives an error.
-		cout << "\nCritical Error! ID = ER0001" << endl;
+		cout << "\n\033[91mCritical Error! ID = ER0001\033[m" << endl;
 	}
 
 	else {
@@ -45,7 +56,7 @@ SmartDevice& SmartDevice::setDeviceID() {
 
 	// validation
 	if (count > DEVICEMAX) {
-		cout << "\nCritical Error! ID = ER0002" << endl;
+		cout << "\n\033[91mCritical Error! ID = ER0002\033[m" << endl;
 	}
 
 	else {
@@ -59,7 +70,7 @@ SmartDevice& SmartDevice::setRoom(const string *Input) {
 
 	//input validation
 	if (Input->length() > STRINGMAX) {
-		cout << "\nCritical Error! ID = ER0003" << endl;
+		cout << "\n\033[91mCritical Error! ID = ER0003\033[m" << endl;
 	}
 
 	else {
@@ -123,6 +134,7 @@ bool SmartDevice::getActive() const {
 // Destructor
 
 SmartDevice::~SmartDevice() {
+	count--;
 	delete deviceName;
 	delete deviceID;
 	delete room;
@@ -135,9 +147,9 @@ SmartDevice::~SmartDevice() {
 
 string SmartDevice::displayActive() const {
 	if (getActive() == false) {
-		return "OFF";
+		return "\033[91mOFF\033[m"; // \033[91m makes text bright red, \033[m resets the color
 	}
 	else {
-		return "ON";
+		return "\033[92mON\033[m"; // \033[92m makes text bright green, \033[m resets the color
 	}
 }

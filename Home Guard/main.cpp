@@ -1,11 +1,11 @@
 #include "HomeGuard.h"
 
 int main() {
+	srand(time(nullptr)); // setting a random number to the seed for the Power Usage
 
 	/*
 	//HomeOwner owner;
 
-	srand(time(nullptr)); // setting a random number to the seed for the Power Usage
 	string name, room;
 
 	SmartDevice Device1;
@@ -55,9 +55,41 @@ int main() {
 
 	*/
 
+	// very minimal IO, just testing to see if what I have implemented works
 	SmartHome home;
 
+	string userStr1 = "", userStr2 = "";
+	char userChar = ' ';
+	bool userBool = false;
+
+	cout << "Enter your name: ";
+	getline(cin, userStr1);
+	cout << "Enter your address: ";
+	getline(cin, userStr2);
+
+	home.setOwnerInfo(&userStr1, &userStr2);
+
+	cout << "\nEnter your device name: ";
+	getline(cin, userStr1);
+	cout << "Enter the room for the device: ";
+	getline(cin, userStr2);
+	cout << "Would you like to make the device active now? y/n: ";
+	cin >> userChar;
+	if (userChar == 'y') {
+		userBool = true;
+	}
+
+	cout << userChar << endl;
+
+	home.addSmartDevice(&userStr1, &userStr2, &userBool);
+	userBool = false; // reset the switch for the future
+
+	home.displayDevices();
+
+	cout << "\n\n" << endl;
 	home.displayAllInfo();
+
+	
 
 	return 1;
 }

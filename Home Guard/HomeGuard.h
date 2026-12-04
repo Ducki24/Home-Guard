@@ -12,8 +12,11 @@ class SmartDevice {
 public:
 	const static int STRINGMAX = 35;
 	const static int DEVICEMAX = 8; //  required array within the lab said "SmartDevice device[8]" within SmartHome's private so I will set this max to 8
+	static int CREATED;
 
 	SmartDevice(string = "n/a", string = "n/a", double = 0.0, bool = false);
+
+	SmartDevice& createDevice();
 
 	// Set Functions (using cascading)
 	SmartDevice& setDeviceName(const string* Input);
@@ -86,7 +89,12 @@ public:
 	// Destructors
 	~SmartHome();
 
-	// Miscellanous
+	// Menu Functions
+	SmartHome& setOwnerInfo(const string*Name, const string*Address);						// 1. Enter Home Owner Information
+	SmartHome& addSmartDevice(const string*Name, const string*Room, const bool*Active);		 // 2. Add Smart Device
+	void displayDevices() const;															// 3. Display All Devices
+
+
 
 	void displayAllInfo() const;
 

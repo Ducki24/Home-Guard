@@ -14,7 +14,7 @@ HomeOwner::HomeOwner(string Name) {
  HomeOwner& HomeOwner::setName(const string* Name) {
 
 	if (Name->length() > NAMEMAX) {
-		cout << "\nCritical Error! ID = ER0004" << endl;
+		cout << "\n\033[91mCritical Error! ID = ER0004\033[m" << endl;
 	}
 	else {
 		*name = *Name;
