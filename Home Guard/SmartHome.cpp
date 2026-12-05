@@ -140,7 +140,7 @@ SmartHome& SmartHome::searchDevices(const int *Choice, const string *Input) {
 void SmartHome::displayHighPower() const {
 
 	if (SmartDevice::CREATED == 0) {
-		cout << "\n\033[91mCritical Error! ID = ER0010\033[m" << endl; // if CREATED is 0, 1. there is no devices and 2. it forces a divide by 0
+		cout << "\n\033[91mCritical Error! ID = ER0010\033[m" << endl; 
 	}
 	else {
 		double MAX = INT_MIN; // while this is not the lowest posible double, if the power usage was somehow set under -2 billion then theres other problems to discuss
@@ -173,7 +173,7 @@ void SmartHome::displayHighPower() const {
 void SmartHome::displayLowPower() const {
 
 	if (SmartDevice::CREATED == 0) {
-		cout << "\n\033[91mCritical Error! ID = ER0011\033[m" << endl; // if CREATED is 0, 1. there is no devices and 2. it forces a divide by 0
+		cout << "\n\033[91mCritical Error! ID = ER0011\033[m" << endl; 
 	}
 	else {
 		double MIN = INT_MAX;
@@ -205,7 +205,7 @@ void SmartHome::displayLowPower() const {
 void SmartHome::displayAvgPower() const {
 
 	if (SmartDevice::CREATED == 0) {
-		cout << "\n\033[91mCritical Error! ID = ER0012\033[m" << endl; // if CREATED is 0, 1. there is no devices and 2. it forces a divide by 0
+		cout << "\n\033[91mCritical Error! ID = ER0012\033[m" << endl; 
 	}
 	else {
 		double MIN = INT_MAX;
@@ -236,6 +236,49 @@ void SmartHome::displayAvgPower() const {
 	} // else
 }
 
+/*
+Everything here was written on web with no compiler, just trying to work ahead while I can.
+
+// need to write a function to display a short list of all items, almost horizontal kinda list yknow
+
+// 8. Update Device Information
+
+Smarthome &SmartHome::editDevice(const int *Device, const int *Choice, const string *Name, const string *Room, const double *Power, const bool *Active) {
+	if (SmartDevice::CREATED == 0) {
+		cout << "\n\033[91mCritical Error! ID = ER0013\033[m" << endl;
+		return *this;	
+	}
+	
+	int index = *Device - 1; // doing minus one because the user inputs 1-8 and the index is 0-7
+	switch (*Choice) {
+			case 1: //edit the whole device
+				devices[index].setDeviceName(Name); 
+				devices[index].setRoom(Room);
+				devices[index].setPowerUsage(Power);
+				//devices[index].flipActive(); dont know the extra wording on this
+				break;
+			case 2: // edit name
+				devices[index].setDeviceName(Name);
+				break;
+			case 3: // edit room
+				devices[index].setRoom(Room);
+				break;
+			case 4: // edit power usage
+				devices[index].setPowerUsage(Power);
+				break;
+			case 5; // edit or flip active
+				devices[index].flipActive();
+				break;
+			default;
+				cout << "\n\033[91mCritical Error! ID = ER0014\033[m" << endl;
+				return *this;	
+			}
+	return *this;
+}
+
+
+
+*/
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 // Miscellaneous
