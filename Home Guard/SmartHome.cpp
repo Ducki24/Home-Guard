@@ -255,7 +255,7 @@ Smarthome &SmartHome::editDevice(const int *Device, const int *Choice, const str
 				devices[index].setDeviceName(Name); 
 				devices[index].setRoom(Room);
 				devices[index].setPowerUsage(Power);
-				//devices[index].flipActive(); dont know the extra wording on this
+				devices[index].flipActive(); dont know the extra wording on this
 				break;
 			case 2: // edit name
 				devices[index].setDeviceName(Name);
@@ -276,7 +276,57 @@ Smarthome &SmartHome::editDevice(const int *Device, const int *Choice, const str
 	return *this;
 }
 
+SmartHome &SmartHome::switchActive(const int *Device) {
+	if (SmartDevice::CREATED == 0) {
+		cout << "\n\033[91mCritical Error! ID = ER0015\033[m" << endl;
+		return *this;	
+	}
+	else if (*Device > SmartDevice::CREATED) { // error if the inputed device number is larger than the amount created
+		cout << "\n\033[91mCritical Error! ID = ER0016\033[m" << endl;
+		return *this;	
+	}
+	
+	device[*Device - 1].flipActive()
 
+	return *this;
+}
+
+void SmartHome::displayHome() const {
+	cout << "\n-----------------------------------------" << endl;
+	cout << "Owner Name: " << owner.getName() << endl;
+	cout << "Address:    " << getAddress() << endl;
+	cout << "-----------------------------------------" << endl;
+}
+
+void SmartHome::displayNewTech() const {
+	cout << "\n----------------------------------------------" << endl;
+	cout << "Future Technology and its incorpoeration
+	cout << "----------------------------------------------" << endl;
+	cout << " -- Artificial Intellegance" << endl;
+	cout << "AI can bring security functionallity and \n
+										optimization to the HomeGuard program. AI can \n
+										learn habits devices to scheudle operations,\n
+										activation and deactivation. AI can also find\n
+										activity that devaits from the standard and \n
+										send out alerts to the user. << endl;
+	cout << "----------------------------------------------" << endl;
+	cout << " -- Blockchain" << endl;
+	cout << "AI can bring security functionallity and \n // needs work
+										optimization to the HomeGuard program. AI can \n
+										learn habits devices to scheudle operations,\n
+										activation and deactivation. AI can also find\n
+										activity that devaits from the standard and \n
+										send out alerts to the user. << endl;
+	cout << "----------------------------------------------" << endl;
+	cout << " -- Quantum Computing" << endl;
+	cout << "AI can bring security functionallity and \n // needs work
+										optimization to the HomeGuard program. AI can \n
+										learn habits devices to scheudle operations,\n
+										activation and deactivation. AI can also find\n
+										activity that devaits from the standard and \n
+										send out alerts to the user. << endl;
+	cout << "----------------------------------------------" << endl;
+}
 
 */
 
