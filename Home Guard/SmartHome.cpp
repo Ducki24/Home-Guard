@@ -12,7 +12,7 @@ SmartHome::SmartHome(string Address) {
 // Set Functions
 
 SmartHome& SmartHome::setAddress(const string* Address) {
-	if (Address->length() > ADDRESSMAX) {
+	if (Address->length() > HomeOwner::NAMEMAX) {
 		cout << "\n\033[91mCritical Error! ID = ER0005\033[m" << endl;
 	}
 	else {
@@ -41,7 +41,7 @@ SmartHome::~SmartHome() {
 // 1. Enter Home Owner Information
 SmartHome &SmartHome::setOwnerInfo(const string* Name, const string*Address) {
 
-	if (Address->length() > ADDRESSMAX) {
+	if (Address->length() > HomeOwner::NAMEMAX) {
 		cout << "\n\033[91mCritical Error! ID = ER0006\033[m" << endl;
 	}
 	else {
@@ -58,7 +58,6 @@ SmartHome &SmartHome::setOwnerInfo(const string* Name, const string*Address) {
 SmartHome& SmartHome::addSmartDevice(const string* Name, const string* Room, const bool* Active) {
 	if (SmartDevice::CREATED < SmartDevice::DEVICEMAX) {
 		devices[0].createDevice(); // all this is going is adding one to CREATED
-		cout << "CREATED: " << SmartDevice::CREATED << endl;
 
 		int index = SmartDevice::CREATED - 1; //  SmartDevice::CREATED is at 1 but the first index is at 0, so we -1 to get to 0
 
@@ -236,14 +235,12 @@ void SmartHome::displayAvgPower() const {
 	} // else
 }
 
-/*
-Everything here was written on web with no compiler, just trying to work ahead while I can.
 
 // need to write a function to display a short list of all items, almost horizontal kinda list yknow
 
 // 8. Update Device Information
 
-Smarthome &SmartHome::editDevice(const int *Device, const int *Choice, const string *Name, const string *Room, const double *Power, const bool *Active) {
+SmartHome &SmartHome::editDevice(const int *Device, const int *Choice, const string *Name, const string *Room, const bool *Active) {
 	if (SmartDevice::CREATED == 0) {
 		cout << "\n\033[91mCritical Error! ID = ER0013\033[m" << endl;
 		return *this;	
@@ -254,8 +251,7 @@ Smarthome &SmartHome::editDevice(const int *Device, const int *Choice, const str
 			case 1: //edit the whole device
 				devices[index].setDeviceName(Name); 
 				devices[index].setRoom(Room);
-				devices[index].setPowerUsage(Power);
-				devices[index].flipActive(); dont know the extra wording on this
+				devices[index].flipActive();
 				break;
 			case 2: // edit name
 				devices[index].setDeviceName(Name);
@@ -263,13 +259,10 @@ Smarthome &SmartHome::editDevice(const int *Device, const int *Choice, const str
 			case 3: // edit room
 				devices[index].setRoom(Room);
 				break;
-			case 4: // edit power usage
-				devices[index].setPowerUsage(Power);
-				break;
-			case 5; // edit or flip active
+			case 4: // edit or flip active
 				devices[index].flipActive();
 				break;
-			default;
+			default:
 				cout << "\n\033[91mCritical Error! ID = ER0014\033[m" << endl;
 				return *this;	
 			}
@@ -286,7 +279,7 @@ SmartHome &SmartHome::switchActive(const int *Device) {
 		return *this;	
 	}
 	
-	device[*Device - 1].flipActive()
+	devices[*Device - 1].flipActive();
 
 	return *this;
 }
@@ -300,35 +293,22 @@ void SmartHome::displayHome() const {
 
 void SmartHome::displayNewTech() const {
 	cout << "\n----------------------------------------------" << endl;
-	cout << "Future Technology and its incorpoeration
+	cout << "Future Technology and its incorpoeration";
 	cout << "----------------------------------------------" << endl;
 	cout << " -- Artificial Intellegance" << endl;
-	cout << "AI can bring security functionallity and \n
-										optimization to the HomeGuard program. AI can \n
-										learn habits devices to scheudle operations,\n
-										activation and deactivation. AI can also find\n
-										activity that devaits from the standard and \n
-										send out alerts to the user. << endl;
+	cout << "AI can bring security functionallity and"
+		<< "optimization to the HomeGuard program. AI can \n"
+		<< "learn habits devices to scheudle operations,\n"
+		<< "activation and deactivation. AI can also find\n"
+		<< "activity that devaits from the standard and \n"
+		<< "end out alerts to the user." << endl;
 	cout << "----------------------------------------------" << endl;
 	cout << " -- Blockchain" << endl;
-	cout << "AI can bring security functionallity and \n // needs work
-										optimization to the HomeGuard program. AI can \n
-										learn habits devices to scheudle operations,\n
-										activation and deactivation. AI can also find\n
-										activity that devaits from the standard and \n
-										send out alerts to the user. << endl;
+	cout << "" << endl;
 	cout << "----------------------------------------------" << endl;
-	cout << " -- Quantum Computing" << endl;
-	cout << "AI can bring security functionallity and \n // needs work
-										optimization to the HomeGuard program. AI can \n
-										learn habits devices to scheudle operations,\n
-										activation and deactivation. AI can also find\n
-										activity that devaits from the standard and \n
-										send out alerts to the user. << endl;
+	cout << "" << endl;
 	cout << "----------------------------------------------" << endl;
 }
-
-*/
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 // Miscellaneous
@@ -341,6 +321,20 @@ void SmartHome::displaySingularDevice(int index) const {
 	cout << "Status:      " << devices[index].displayActive() << endl;
 	cout << "Power Usage: " << setfill(' ') << fixed << setprecision(1) << left << setw(5) << devices[index].getPowerUsageRegardless() << " Watts" << endl;
 	cout << "---------------------------------------" << endl;
+}
+
+void SmartHome::displayHorizontal() const {
+	cout << "----------------------------------------------------------------------------------------" << endl;
+	for (int i = 0; i < SmartDevice::CREATED; i++) {
+		cout << "ID  | Device Name               | Room                      | Status | Power Usage" << endl;
+		//       123   1234567890123456789012345   1234567890123456789012345   123      12345 Watts
+		cout << "\033[94m" << right << setw(3) << setfill('0') << devices[i].getDeviceID() << "\033[m   " << setfill(' ');
+		cout << left << setw(SmartDevice::STRINGMAX) << devices[i].getDeviceName() << "   ";
+		cout << left << setw(SmartDevice::STRINGMAX) << devices[i].getRoom() << "   ";
+		cout << left << setw(3) << devices[i].displayActive() << "      ";
+		cout << fixed << setprecision(1) << left << setw(5) << devices[i].getPowerUsageRegardless() << " Watts" << endl;
+		cout << "----------------------------------------------------------------------------------------" << endl;
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////

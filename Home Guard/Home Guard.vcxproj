@@ -132,6 +132,7 @@
   <ItemGroup>
     <ClCompile Include="HomeOwner.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="menu.cpp" />
     <ClCompile Include="SmartDevice.cpp" />
     <ClCompile Include="SmartHome.cpp" />
   </ItemGroup>

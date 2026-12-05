@@ -10,7 +10,7 @@ using namespace std;
 
 class SmartDevice {
 public:
-	const static int STRINGMAX = 35;
+	const static int STRINGMAX = 25;
 	const static int DEVICEMAX = 8; //  required array within the lab said "SmartDevice device[8]" within SmartHome's private so I will set this max to 8
 	static int CREATED;
 
@@ -76,7 +76,6 @@ private:
 
 class SmartHome {
 public:
-	const static int ADDRESSMAX = 50;
 
 	SmartHome(string = "xxxx _ _");
 
@@ -97,10 +96,14 @@ public:
 	void displayHighPower() const;															// 5. Display Highest Power Usage
 	void displayLowPower() const;															// 6. Display Lowest Power Usage
 	void displayAvgPower() const;															// 7. Diplay Average Power Usage
-	
+	SmartHome& editDevice(const int* Device, const int* Choice, const string* Name, const string* Room, const bool* Active);
+	SmartHome& switchActive(const int* Device);
+	void displayHome() const;
+	void displayNewTech() const;
 
 	// Miscellaneous
 	void displaySingularDevice(int index) const;
+	void displayHorizontal() const;
 
 	// Debug
 	void displayAllInfo() const;
@@ -110,3 +113,12 @@ private:
 	SmartDevice devices[SmartDevice::DEVICEMAX];
 	HomeOwner owner;
 };
+
+bool validateChoice(const int* input);
+bool validateDeviceID(const int* input);
+bool validateOwnerString(const string* input);
+bool validateDeviceString(const string* input);
+bool validateChar(const char* input);
+bool charToBool(const char* input);
+void displayMenu();
+

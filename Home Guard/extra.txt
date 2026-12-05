@@ -33,9 +33,13 @@ Version 0.5.0
 Version 0.5.1
     + search for a device implemented
 
-*Version 0.5.2
+Version 0.5.2
 	+ implemented high, low, average power
 	+ sorted out some bugs and faults
+
+*Version 0.6.0
+	+ a lot of stuff to clean up and polish, but some of the menu is working, just needs to be finished
+	+ a lot of good, a lot of bad
 
 ----------------------------------------------
 Notes from Class
